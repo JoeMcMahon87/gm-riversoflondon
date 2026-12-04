@@ -35,6 +35,7 @@ export const Statblocks = () => {
     const tokens = useTokenListContext(useShallow((state) => state.tokens));
     const [selection, setSelection] = useState<string[]>([]);
     const [name, setName] = useState("");
+    const [importText, setImportText] = useState("");
     const [message, setMessage] = useState<string | null>(null);
 
     // The selection is read on demand rather than subscribed to: this modal is opened
@@ -99,6 +100,7 @@ export const Statblocks = () => {
                 }
             });
             setMessage(`Imported ${parsed.length} statblock(s).`);
+            setImportText("");
         } catch {
             setMessage("That is not a statblock library. Paste the JSON that Export produced.");
         }
@@ -183,15 +185,20 @@ export const Statblocks = () => {
                         </Tippy>
                     </div>
                     <textarea
-                        placeholder={"Paste an exported library here to import it"}
+                        placeholder={"Paste an exported library here, then click Import"}
                         rows={3}
-                        onBlur={(e) => {
-                            if (e.target.value.trim()) {
-                                importLibrary(e.target.value);
-                                e.target.value = "";
-                            }
-                        }}
+                        value={importText}
+                        onChange={(e) => setImportText(e.target.value)}
                     />
+                    <div className={"setting"}>
+                        <Tippy content={"Add the pasted statblocks to this library"}>
+                            {/* Disabled rather than hidden while the box is empty: the button is
+                                what tells a reader the paste box needs a second step at all. */}
+                            <button disabled={!importText.trim()} onClick={() => importLibrary(importText)}>
+                                Import
+                            </button>
+                        </Tippy>
+                    </div>
                 </div>
 
                 {message ? <span className={"small"}>{message}</span> : null}
