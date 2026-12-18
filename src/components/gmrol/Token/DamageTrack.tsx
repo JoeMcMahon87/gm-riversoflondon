@@ -114,11 +114,15 @@ export const DamageTrack = ({ id, hasOwnership }: { id: string; hasOwnership: bo
                         </button>
                     </Tippy>
                 ) : null}
+                {/* Unhurt is left unsaid: an empty track already shows it, and the line
+                    it would take is better spent on the rest of the sheet. */}
+                {condition !== "healthy" ? (
+                    <span className={`${styles.condition} ${isImpaired(condition) ? styles.impaired : ""}`}>
+                        {CONDITION_LABEL[condition]}
+                        {isImpaired(condition) ? " · impaired" : ""}
+                    </span>
+                ) : null}
             </div>
-            <span className={`${styles.condition} ${isImpaired(condition) ? styles.impaired : ""}`}>
-                {CONDITION_LABEL[condition]}
-                {isImpaired(condition) ? " · impaired" : ""}
-            </span>
         </div>
     );
 };

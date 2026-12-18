@@ -62,7 +62,7 @@ export const Skills = ({ id, hasOwnership }: { id: string; hasOwnership: boolean
     const unused = ALL_SKILLS.filter((s) => !data.skills.some((existing) => existing.label === s.label));
 
     return (
-        <div className={styles.skills}>
+        <div className={`${styles.skills} ${open ? "" : styles.collapsed}`}>
             <div className={styles.header}>
                 <button
                     className={`${styles.collapse} ${open ? styles.open : ""}`}

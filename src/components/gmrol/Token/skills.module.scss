@@ -8,6 +8,12 @@
     width: 100%;
 }
 
+/* A collapsed section is a single heading, so it gives up the full row and lets the
+   next collapsed heading sit beside it. */
+.skills.collapsed {
+    width: auto;
+}
+
 .header {
     display: flex;
     align-items: center;
@@ -197,12 +203,12 @@
 
 /* The section heading doubles as the collapse toggle. The whole heading is the hit
    target rather than the arrow alone, because the arrow is 14px and this sheet is used
-   on tablets. */
+   on tablets. Open, it stretches across the row; collapsed, it shrinks to its label so
+   the count sits beside it and a second collapsed section fits on the same line. */
 .collapse {
     display: flex;
     align-items: center;
     gap: 4px;
-    flex: 1;
     padding: 0;
     border: none;
     background-color: transparent;
@@ -225,6 +231,10 @@
         /* ArrowSvg points down; collapsed turns it to point right at the hidden list. */
         transform: rotate(-90deg);
         transition: transform 0.15s ease;
+    }
+
+    &.open {
+        flex: 1;
     }
 
     &.open svg {

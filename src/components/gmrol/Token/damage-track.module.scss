@@ -64,6 +64,7 @@
 
 .controls {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 3px;
 
@@ -98,7 +99,10 @@
     opacity: 0.7;
 }
 
+/* Sits at the end of the controls row; wraps under it as a unit when space runs out. */
 .condition {
+    margin-left: 3px;
+    white-space: nowrap;
     font-size: 0.75rem;
     color: rgba(255, 255, 255, 0.7);
 }
