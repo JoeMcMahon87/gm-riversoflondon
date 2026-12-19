@@ -86,6 +86,11 @@
         align-items: center;
         gap: 2px;
 
+        /* The GM footer: owner and map toggle share one line. */
+        &.row {
+            flex-direction: row;
+        }
+
         .map {
             display: flex;
             justify-content: center;

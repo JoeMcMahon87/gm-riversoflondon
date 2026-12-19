@@ -207,7 +207,7 @@ export const Token = (props: TokenProps) => {
                 </>
             ) : null}
             {playerContext.role === "GM" ? (
-                <div className={"section"}>
+                <div className={"section row"}>
                     <Owner id={props.id} />
                     <Tippy content={"Show this token's condition on the map"}>
                         <button
