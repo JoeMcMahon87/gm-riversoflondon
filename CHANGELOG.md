@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.2.2] - 2026-12-20
+
+### Fixed
+
+- Importing a statblock library takes a click on Import. The paste box used to import
+  when it lost focus, so clicking elsewhere either imported without asking or, with a
+  bad paste, cleared the text before it could be corrected.
+- The warning that a token has no Magic skill appears only on tokens that have spells.
+  It used to appear on every token without Magic, casters or not.
+
+### Changed
+
+- The spell list collapses like the skill list, and starts collapsed on tokens that
+  have no spells and no Magic skill.
+- A token sheet is shorter. Collapsed Skills and Spells headings share a line, the
+  owner and map controls share a line, and the damage condition sits beside the damage
+  buttons, hidden while the token is unhurt.
+
 ## [0.2.1] - 2026-11-24
 
 ### Added
