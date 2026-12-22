@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.3] - 2026-12-21
+
+### Fixed
+
+- The version beside the extension's title shows the running version. It said 0.1.0
+  in every release since then.
+- The changelog opens for the GM after an update, as it was meant to. It never did,
+  because the extension compared each scene against that same stale 0.1.0. Expect it
+  once in each existing scene after this update, or a notification instead if "Don't
+  show the changelog on updates" is set.
+
 ## [0.2.2] - 2026-12-20
 
 ### Fixed

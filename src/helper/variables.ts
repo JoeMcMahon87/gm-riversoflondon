@@ -11,6 +11,7 @@ import { Popover } from "@owlbear-rodeo/sdk";
 import { RoLMetadata, RoomMetadata } from "./types.ts";
 import { DEFAULT_MOV, AVERAGE_CHARACTERISTIC } from "../rules/characteristics.ts";
 import { startingSkills } from "../rules/skills.ts";
+import { version as packageVersion } from "../../package.json";
 
 /** Reverse-domain identifier namespacing every metadata key and window id. */
 export const ID = "com.joemcmahon.gm-riversoflondon";
@@ -26,7 +27,11 @@ export const rollMessageChannel = `${ID}.roll-event`;
 /** Whether Dice+ answered a readiness check this session. Written to localStorage. */
 export const dicePlusAvailableKey = `${ID}/dice-plus-available`;
 
-export const version = "0.1.0";
+/**
+ * The running version, shown in the action window and compared with the scene's to
+ * announce updates. Read from package.json so a release has no extra copy to bump.
+ */
+export const version: string = packageVersion;
 
 export const changelogModal: Modal = {
     id: modalId,
